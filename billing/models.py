@@ -48,7 +48,7 @@ class Invoice(TimeStampedModel):
         EXPIRED = "expired", "Expired"
         CANCELLED = "cancelled", "Cancelled"
 
-    TERMINAL_STATUSES = frozenset({PAID, OVERPAID, EXPIRED, CANCELLED})
+    TERMINAL_STATUSES = frozenset({Status.PAID, Status.OVERPAID, Status.EXPIRED, Status.CANCELLED})
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     project = models.ForeignKey(Project, on_delete=models.PROTECT, related_name="invoices")
