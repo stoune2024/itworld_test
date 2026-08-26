@@ -32,7 +32,7 @@ billing/
 ├── rates.py          # интерфейс RateProvider и HTTP-адаптер
 ├── reporting.py      # агрегированный отчёт мерчанта
 ├── schemas.py        # входные DTO и валидация через Pydantic
-├── services.py       # orchestration приложения и бизнес-логики
+├── services.py       # координация приложения и бизнес-операций
 ├── views.py          # тонкий HTTP-адаптер без бизнес-логики
 └── management/
     └── commands/
