@@ -25,22 +25,22 @@
 
 ```text
 billing/
-├── auth.py           # API key / internal token authentication
-├── domain.py         # правила домена, money helpers, Invoice state machine
-├── models.py         # persistence model + DB constraints/indexes
-├── repositories.py   # повторно используемые read-side queries
-├── rates.py          # порт RateProvider + HTTP adapter
-├── reporting.py      # агрегированный merchant report
-├── schemas.py        # входные DTO/validation через Pydantic
-├── services.py       # application/business orchestration
-├── views.py          # тонкий HTTP adapter, без бизнес-логики
+├── auth.py           # аутентификация по API-ключу и внутреннему токену
+├── domain.py         # правила домена, денежные операции и конечный автомат Invoice
+├── models.py         # модели хранения, ограничения БД и индексы
+├── repositories.py   # переиспользуемые запросы для чтения
+├── rates.py          # интерфейс RateProvider и HTTP-адаптер
+├── reporting.py      # агрегированный отчёт мерчанта
+├── schemas.py        # входные DTO и валидация через Pydantic
+├── services.py       # orchestration приложения и бизнес-логики
+├── views.py          # тонкий HTTP-адаптер без бизнес-логики
 └── management/
     └── commands/
         ├── expire_invoices.py
         ├── deliver_notifications.py
         └── bootstrap_demo.py
 rates_service/
-└── main.py           # FastAPI bonus service
+└── main.py           # бонусный сервис FastAPI
 ```
 
 Основная граница слоёв: **View → Service → Model/Repository/External Adapter**. View занимается только HTTP: auth, decode/encode JSON и mapping ошибок. Состояния и транзакционные инварианты находятся в service/domain слоях. Доступ к FX-сервису изолирован интерфейсом `RateProvider`, поэтому в тестах его легко заменить на fake.
