@@ -1,5 +1,5 @@
 import json
-from datetime import datetime
+from datetime import datetime, timezone as dt_timezone
 from decimal import Decimal, InvalidOperation
 
 from django.http import JsonResponse
@@ -171,8 +171,8 @@ class MerchantReportView(ProjectAuthMixin, View):
         if str(project.merchant_id) != str(merchant_id):
             return error_response("not_found", "Merchant not found", 404)
         try:
-            date_from = datetime.fromisoformat(request.GET["date_from"]).astimezone(timezone.utc)
-            date_to = datetime.fromisoformat(request.GET["date_to"]).astimezone(timezone.utc)
+            date_from = datetime.fromisoformat(request.GET["date_from"]).astimezone(dt_timezone.utc)
+            date_to = datetime.fromisoformat(request.GET["date_to"]).astimezone(dt_timezone.utc)
             group_by = request.GET.get("group_by", "day")
             if group_by not in {"day", "project"} or date_from >= date_to:
                 raise ValueError
